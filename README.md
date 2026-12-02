@@ -25,7 +25,7 @@ repository is the unmodified file; the second is what HybridPM changes.
 3. Energy-efficient turbo off (MSR `0x1FC` bit 19).
 4. XCPM C-state table: C8 and C10 on, C3 off, only when the table holds the expected values (`hpmcst=0` leaves it;
    `sysctl debug.hybridpm.cst=0|1` switches it live).
-5. D3hot for driverless PCI devices (IPU camera, GNA, ISH, DPTF, Thunderbolt DMA): **opt-in with `hpmd3=1`**.
+5. D3hot for driverless PCI devices (IPU camera, GNA, ISH, DPTF, Thunderbolt DMA), on by default; `hpmd3=0` turns it off.
 6. Sustained PL1 (`hpmpl1=W`, or `hpm=W`). Nothing changes without the boot-arg.
 
 With `-nohpm` the kext only registers the read-only `debug.hybridpm.sensors`.
@@ -49,7 +49,7 @@ and sets the policy:
 [rodgod-rr/Dell-G15-5530-Hackintosh@df44c68](https://github.com/rodgod-rr/Dell-G15-5530-Hackintosh/commit/df44c68),
 under the same license.
 
-Boot-args: `-nohpm`, `hpm=W`, `hpmepp=N`, `hpmcst=0`, `hpmd3=1`, `hpmpl1=W`, `-hpmusboff`, `hpmbtidle=ms`,
+Boot-args: `-nohpm`, `hpm=W`, `hpmepp=N`, `hpmcst=0`, `hpmd3=0`, `hpmpl1=W`, `-hpmusboff`, `hpmbtidle=ms`,
 `hpmcamidle=ms`. Sysctls: `debug.hybridpm.*`.
 
 ## Non-profit declaration

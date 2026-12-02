@@ -3,8 +3,8 @@
 //  99631db20ad841bb5d5f3934e4ffa4dc09f92dee (NootedGreen fork by JulioNectar; NootedGreen by StezzaPilot), licensed
 //  under the Thou Shalt Not Profit License 1.0 (LICENSE-TSNPL-1.0.txt beside this file); this file is under the same
 //  license. Changes: taken out of NootedGreen into a standalone
-//  Lilu plugin; boot-args and sysctls renamed (-hpm, hpmepp, hpmcst, hpmd3, hpmpl1; debug.hybridpm); the D3hot step is
-//  opt-in (hpmd3=1) instead of always on; log prefix HybridPM. The logic of the six steps is unchanged.
+//  Lilu plugin; boot-args and sysctls renamed (-hpm, hpmepp, hpmcst, hpmd3, hpmpl1; debug.hybridpm); the D3hot step
+//  can be turned off (hpmd3=0); log prefix HybridPM. The logic of the six steps is unchanged.
 //  Victus fork (TrDiTu/HybridPM, branch victus): adds XE-HWPAUTO from the Victus NootedGreen patch v8 - HWP desired = 0
 //  (autonomous clock), on by default here; hpmauto=0 or sysctl debug.hybridpm.hwpauto=0 turns it off.
 //  Step 1 on hybrid cores: P-cores convert a lower max from XCPM (Low Power Mode) instead of raising it to the highest,
@@ -65,7 +65,7 @@ static int gXpHwp = 0, gXpEpp = -1;                 // sysctl debug.hybridpm.hwp
 // or boot-arg hpmauto=0|1; default 1 in this fork.
 static int gXpAuto = 1;
 static int gXpEet = 0, gXpCst = 0, gXpD3 = 0, gXpRoute = 0;   // status
-static bool gXpD3Want = false;   // hpmd3=1 turns the D3hot step on
+static bool gXpD3Want = true;   // D3hot for driverless PCI devices; hpmd3=0 turns it off
 static mach_vm_address_t gXpOrgSetMult = 0, gXpCstPtr = 0;
 static bool gXpCstWant = true;   // hpmcst=0 keeps XCPM's idle table (coil whine from deep C-state transitions)
 
@@ -328,7 +328,7 @@ void hpmInstall(KernelPatcher &patcher) {
 	if (PE_parse_boot_argn("hpmauto", &au, sizeof(au))) gXpAuto = au != 0;
 	int cw = 1;
 	if (PE_parse_boot_argn("hpmcst", &cw, sizeof(cw))) gXpCstWant = cw != 0;
-	int d3 = 0;
+	int d3 = 1;
 	if (PE_parse_boot_argn("hpmd3", &d3, sizeof(d3))) gXpD3Want = d3 != 0;
 	int w = 0;
 	if (PE_parse_boot_argn("hpmpl1", &w, sizeof(w)) && w >= 5 && w <= 64) gXpPl1 = w;
